@@ -1,0 +1,51 @@
+-- Reference data the application requires. Safe for production.
+insert into public.games (id, name, category, sort) values
+  ('punch-in', 'Punch In', 'timing', 1),
+  ('inbox-zero', 'Inbox Zero', 'sorting', 2),
+  ('mandatory-training', 'Mandatory Training', 'memory', 3),
+  ('paper-trail', 'Paper Trail', 'puzzle', 4),
+  ('trashketball', 'Trashketball', 'physics', 5);
+
+insert into public.achievements (id, name, description, sort) values
+  ('hired', 'Onboarding Complete', 'Finish your first ranked Daily Assignment.', 1),
+  ('streak-3', 'Suspiciously Reliable', 'Reach a 3-day streak.', 2),
+  ('streak-7', 'Perfect Attendance', 'Reach a 7-day streak.', 3),
+  ('streak-30', 'Do You Live Here', 'Reach a 30-day streak.', 4),
+  ('score-90', 'Exceeds Expectations', 'Score 90 or higher on a ranked assignment.', 5),
+  ('score-100', 'Statistical Anomaly', 'Score a perfect 100 on a ranked assignment.', 6),
+  ('all-games', 'Cross-Functional', 'Post a ranked score in all five games.', 7),
+  ('first-win', 'Synergy Achieved', 'Win a weekly company matchup.', 8),
+  ('champion', 'Employee of the Season', 'Win a company season.', 9),
+  ('level-5', 'Middle Management', 'Reach level 5.', 10);
+
+insert into public.cosmetic_items (id, slot, name, price, description, sort) values
+  ('bg-carpet', 'background', 'Conference Carpet', 50, 'Chosen by committee in 1994.', 1),
+  ('bg-cubicle', 'background', 'Cubicle Weave', 75, 'Sound-dampening. Hope-dampening.', 2),
+  ('bg-blueprint', 'background', 'Reorg Blueprint', 125, 'You are not on it.', 3),
+  ('bg-sunset', 'background', 'Friday, 4:59', 200, 'The best minute of the week.', 4),
+  ('bg-midnight', 'background', 'Night Shift', 250, 'Motion-sensor lights not included.', 5),
+  ('bg-gold', 'background', 'Golden Parachute', 600, 'For leaving with dignity.', 6),
+  ('border-paperclip', 'border', 'Paperclip Chain', 60, 'Load-bearing.', 1),
+  ('border-hazard', 'border', 'Wet Floor', 100, 'Caution: performance ahead.', 2),
+  ('border-ticket', 'border', 'Perforated', 120, 'Tear here to resign.', 3),
+  ('border-chrome', 'border', 'Filing Cabinet Chrome', 300, 'Sticks slightly.', 4),
+  ('plate-label', 'nameplate', 'Label Maker', 40, 'Someone found the label maker.', 1),
+  ('plate-brass', 'nameplate', 'Desk Brass', 150, 'Heavier than it looks.', 2),
+  ('plate-redacted', 'nameplate', 'Lightly Redacted', 175, 'Legal had notes.', 3),
+  ('plate-led', 'nameplate', 'Lobby Ticker', 275, 'Now serving: you.', 4),
+  ('title-synergist', 'title', 'Chief Synergist', 80, 'Synergizes chiefly.', 1),
+  ('title-replyall', 'title', 'Reply-All Survivor', 80, 'You were there.', 2),
+  ('title-snacks', 'title', 'VP of Snacks', 120, 'The only role anyone respects.', 3),
+  ('title-ghost', 'title', 'Technically Employed', 200, 'Payroll says yes.', 4),
+  ('badge-mug', 'badge', 'Empty Mug', 50, 'It was full when you sat down.', 1),
+  ('badge-stapler', 'badge', 'Stapler Division', 75, 'Return to owner.', 2),
+  ('badge-plant', 'badge', 'Desk Plant', 100, 'Outlasted three managers.', 3),
+  ('badge-trophy', 'badge', 'Participation', 150, 'You participated.', 4),
+  ('color-red', 'color', 'HR Red', 50, 'We should talk.', 1),
+  ('color-blue', 'color', 'Corporate Blue', 50, 'Trustworthy. Tested in focus groups.', 2),
+  ('color-green', 'color', 'Approved Green', 50, 'Signed off.', 3),
+  ('color-toner', 'color', 'Low Toner', 90, 'Replace cartridge.', 4),
+  ('texture-halftone', 'texture', 'Newsletter Halftone', 60, 'Fresh off the copier.', 1),
+  ('texture-coffee', 'texture', 'Coffee Ring', 90, 'Not a stain. Patina.', 2),
+  ('texture-confidential', 'texture', 'Confidential', 140, 'Everyone has read it.', 3),
+  ('texture-foil', 'texture', 'Holographic Foil', 400, 'Tilt your head slightly.', 4);
