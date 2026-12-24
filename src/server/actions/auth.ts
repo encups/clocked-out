@@ -38,7 +38,7 @@ export async function signUpAction(_: FormState, form: FormData): Promise<FormSt
     }
     const out = await auth().signUp(email, password, username);
     if (out.status === "confirm_email") {
-      return { notice: `We sent a confirmation link to ${email}. Open it in this browser today to keep your guest score.` };
+      return { notice: `We sent a confirmation link to ${email}. If it opens in another app, that's fine: come back here and sign in.` };
     }
     await onboard(out.user);
   } catch (e) {

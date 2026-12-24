@@ -24,5 +24,10 @@ export default defineConfig({
     command: `node node_modules/next/dist/bin/next start -p ${port + 100}`,
     url: `http://localhost:${port + 100}/setup`,
     env: { VERCEL: "1", APP_MODE: "", DATABASE_URL: "", POSTGRES_URL: "", NEXT_PUBLIC_SUPABASE_URL: "", SUPABASE_URL: "" },
+  }, {
+    // Live sign-in against a stand-in for Supabase Auth. No database: only the email flow is under test.
+    command: `node tests/e2e/auth-stub.mjs ${port + 201} & exec node node_modules/next/dist/bin/next start -p ${port + 200}`,
+    url: `http://localhost:${port + 200}/sign-in`,
+    env: { APP_MODE: "live", DATABASE_URL: "postgres://x:x@127.0.0.1:1/x", NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${port + 201}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: "stub" },
   }],
 });

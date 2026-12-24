@@ -43,6 +43,9 @@ Only one process can open the local database at a time.
 4. **Auth**: in Supabase, under Authentication > URL Configuration, set the Site URL to your
    address and add `https://YOUR-ADDRESS/auth/callback` as a redirect URL. Supabase's built-in
    email is for testing only: connect an SMTP provider before inviting people.
+   Recommended: make confirmation links sign people in from any browser or mail app. Under
+   Authentication > Email Templates > Confirm signup, change the link's address to
+   `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email`.
 
 `/setup` on the site shows which step is missing. To set things by hand, see `.env.example`.
 Optional: `CRON_SECRET` for the nightly job, which otherwise happens on the next visit.

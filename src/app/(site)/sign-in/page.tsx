@@ -17,7 +17,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
         <h1 className="text-6xl md:text-8xl">Welcome back</h1>
         <p className="mt-4 max-w-sm text-lg">Your absence was noted.</p>
       </div>
-      <AuthForm kind="in" action={signInAction} next={next} problem={problem ? "That confirmation link has expired. Sign in to get a new one." : undefined} />
+      <AuthForm kind="in" action={signInAction} next={next} notice={problem === "confirmed" ? "Your email is confirmed. Sign in to start work." : undefined}
+        problem={problem === "expired" ? "That link has expired or was already used. Sign in below. If your email still needs confirming, we'll send a new link." : undefined} />
     </div>
   );
 }

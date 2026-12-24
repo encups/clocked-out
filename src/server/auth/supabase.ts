@@ -23,6 +23,8 @@ const toUser = (u: User): AuthUser => ({
   requestedUsername: typeof u.user_metadata?.username === "string" ? u.user_metadata.username : undefined,
 });
 
+const callback = () => `${siteUrl()}/auth/callback`;
+
 export const supabaseAuth: AuthProvider = {
   async currentUser() {
     const { data } = await (await supabaseServer()).auth.getUser(); // verified with the auth server
@@ -31,19 +33,23 @@ export const supabaseAuth: AuthProvider = {
   async signUp(email, password, username) {
     const { data, error } = await (await supabaseServer()).auth.signUp({
       email, password,
-      options: { data: { username }, emailRedirectTo: `${siteUrl()}/auth/callback` },
+      options: { data: { username }, emailRedirectTo: callback() },
     });
     if (error) throw new AppError(error.code ?? "signup_failed", error.message, error.status ?? 400);
     if (!data.session || !data.user) return { status: "confirm_email" };
     return { status: "signed_in", user: toUser(data.user) };
   },
   async signIn(email, password) {
-    const { data, error } = await (await supabaseServer()).auth.signInWithPassword({ email, password });
-    if (error) {
-      throw error.code === "email_not_confirmed"
-        ? new AppError("confirm_email", "Confirm your email first. The link is in your inbox.", 401)
-        : new AppError("bad_credentials", "Email or password is incorrect.", 401);
+    const client = (await supabaseServer()).auth;
+    const { data, error } = await client.signInWithPassword({ email, password });
+    if (error?.code === "email_not_confirmed") {
+      const again = await client.resend({ type: "signup", email, options: { emailRedirectTo: callback() } });
+      throw new AppError("confirm_email", again.error
+        ? "Your email isn't confirmed yet, and we can't send another link right now. Check your inbox and spam folder, or try again in an hour."
+        : `Your email isn't confirmed yet. We just sent a new link to ${email}.`, 401);
     }
+    if (error?.code === "invalid_credentials") throw new AppError("bad_credentials", "Email or password is incorrect.", 401);
+    if (error) throw new AppError(error.code ?? "signin_failed", "Signing in isn't working right now. Try again in a minute.", 503);
     return toUser(data.user);
   },
   async signOut() { await (await supabaseServer()).auth.signOut(); },

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useActionState } from "react";
 import type { FormState } from "@/server/actions/auth";
 
-export function AuthForm({ kind, action, next, problem }: {
-  kind: "up" | "in"; action: (s: FormState, f: FormData) => Promise<FormState>; next?: string; problem?: string;
+export function AuthForm({ kind, action, next, problem, notice }: {
+  kind: "up" | "in"; action: (s: FormState, f: FormData) => Promise<FormState>; next?: string; problem?: string; notice?: string;
 }) {
   const [state, submit, busy] = useActionState(action, problem ? { error: problem } : {});
   const up = kind === "up";
@@ -20,9 +20,10 @@ export function AuthForm({ kind, action, next, problem }: {
       </div>
     );
   };
-  if (state.notice) return <div className="sheet p-6" role="status"><span className="stamp text-green-deep">Pending</span><p className="mt-4">{state.notice}</p></div>;
+  if (state.notice) return <div className="sheet p-6" role="status"><span className="stamp text-green-deep">Pending</span><p className="mt-4">{state.notice}</p><Link href={`/sign-in${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="link mt-4 inline-block">Sign in</Link></div>;
   return (
     <form action={submit} className="sheet space-y-4 p-5 md:p-7">
+      {notice && !state.error && <p role="status" className="border-2 border-ink bg-green px-3 py-2 font-semibold">{notice}</p>}
       {next && <input type="hidden" name="next" value={next} />}
       {up && field("username", "Username", { autoComplete: "username", maxLength: 18, autoCapitalize: "off", spellCheck: false }, "Printed on your badge. You can change it later.")}
       {field("email", "Email", { type: "email", autoComplete: "email" })}

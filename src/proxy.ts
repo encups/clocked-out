@@ -13,6 +13,11 @@ export async function proxy(request: NextRequest) {
       ? NextResponse.json({ error: "not_open", message: "This part isn't open yet." }, { status: 503 })
       : NextResponse.rewrite(new URL("/setup", request.url));
   }
+  // Supabase falls back to the front page when the callback address isn't on its allow list.
+  const q = request.nextUrl.searchParams;
+  if (path === "/" && !isLocal() && (q.has("code") || q.has("token_hash") || q.has("error_code"))) {
+    return NextResponse.redirect(new URL(`/auth/callback${request.nextUrl.search}`, request.url));
+  }
   const url = supabaseUrl(), key = supabaseKey();
   let response = NextResponse.next({ request });
   if (isLocal() || !url || !key || !request.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return response;
