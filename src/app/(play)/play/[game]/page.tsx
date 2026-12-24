@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { GameShell } from "@/components/game/game-shell";
 import { gameById } from "@/games/registry";
 import { nextResetMs, utcDate } from "@/lib/dates";
 import { getProfile, readGuestId, type Identity } from "@/server/auth";
 import { db } from "@/server/db";
+import { online } from "@/server/health";
 import { dailyStatus } from "@/server/domain/attempts";
-import { todaysChallenge } from "@/server/today";
+import { todaysChallenge, todaysGame } from "@/server/today";
 
 type Props = { params: Promise<{ game: string }> };
 
@@ -19,6 +20,7 @@ export default async function PlayPage({ params }: Props) {
   const { game } = await params;
   const profile = await getProfile();
   if (game === "daily") {
+    if (!(await online())) redirect(`/play/${await todaysGame()}`); // nothing can be filed, so practice it
     const challenge = await todaysChallenge();
     const guestId = profile ? null : await readGuestId();
     const who = profile ? { profileId: profile.id, guestId: null } : guestId ? { profileId: null, guestId } : null;

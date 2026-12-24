@@ -2,13 +2,13 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import type { User } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { requireEnv } from "../env";
+import { need, siteUrl, supabaseKey, supabaseUrl } from "../env";
 import { AppError } from "../errors";
 import type { AuthProvider, AuthUser } from "./types";
 
 export async function supabaseServer() {
   const jar = await cookies();
-  return createServerClient(requireEnv("NEXT_PUBLIC_SUPABASE_URL"), requireEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"), {
+  return createServerClient(need(supabaseUrl(), "NEXT_PUBLIC_SUPABASE_URL"), need(supabaseKey(), "NEXT_PUBLIC_SUPABASE_ANON_KEY"), {
     cookies: {
       getAll: () => jar.getAll(),
       setAll: (all) => {
@@ -31,7 +31,7 @@ export const supabaseAuth: AuthProvider = {
   async signUp(email, password, username) {
     const { data, error } = await (await supabaseServer()).auth.signUp({
       email, password,
-      options: { data: { username }, emailRedirectTo: `${requireEnv("NEXT_PUBLIC_SITE_URL")}/auth/callback` },
+      options: { data: { username }, emailRedirectTo: `${siteUrl()}/auth/callback` },
     });
     if (error) throw new AppError(error.code ?? "signup_failed", error.message, error.status ?? 400);
     if (!data.session || !data.user) return { status: "confirm_email" };

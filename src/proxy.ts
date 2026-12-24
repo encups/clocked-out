@@ -1,11 +1,21 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isConfigured, isLocal, supabaseKey, supabaseUrl } from "@/server/env";
 
-/** Keeps Supabase sessions fresh. Does nothing in local mode. Not an authorization layer. */
+/** What works before a database is connected. Everything else shows the setup page. */
+const OPEN = /^\/($|arcade$|play\/|setup$|.*\.[a-z]+$)/;
+
+/** Closes unfinished deployments politely, and keeps Supabase sessions fresh. Not an authorization layer. */
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const path = request.nextUrl.pathname;
+  if (!isConfigured() && !OPEN.test(path)) {
+    return path.startsWith("/api/")
+      ? NextResponse.json({ error: "not_open", message: "This part isn't open yet." }, { status: 503 })
+      : NextResponse.rewrite(new URL("/setup", request.url));
+  }
+  const url = supabaseUrl(), key = supabaseKey();
   let response = NextResponse.next({ request });
-  if (!url || !key || !request.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return response;
+  if (isLocal() || !url || !key || !request.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return response;
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),

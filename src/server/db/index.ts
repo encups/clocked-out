@@ -1,6 +1,6 @@
 import "server-only";
 import { join } from "node:path";
-import { appMode, requireEnv } from "../env";
+import { appMode, databaseUrl, need } from "../env";
 import type { Database } from "./types";
 
 export * from "./types";
@@ -23,5 +23,5 @@ async function open(): Promise<Database> {
     return openPglite(dir);
   }
   const { openPostgres } = await import("./postgres");
-  return openPostgres(requireEnv("DATABASE_URL"));
+  return openPostgres(need(databaseUrl(), "DATABASE_URL"));
 }

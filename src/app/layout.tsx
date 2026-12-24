@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { ServiceWorker } from "@/components/service-worker";
+import { siteUrl } from "@/server/env";
 import "./globals.css";
 
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(site),
+  metadataBase: new URL(siteUrl()),
   title: { default: "Clocked Out: terrible for productivity, great for morale", template: "%s | Clocked Out" },
   description: "One quick game a day, scored against your friends and coworkers. Play today's assignment free, no account needed.",
   applicationName: "Clocked Out",

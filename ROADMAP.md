@@ -9,6 +9,7 @@
 - [x] **5. Party**: rooms, reconnection, host migration, Water Cooler with 60 questions
 - [x] **6. Billing groundwork**: entitlements, test-mode checkout, webhooks. Closed by default
 - [x] PWA manifest, offline page, leaderboard, dev seed, unit and browser tests
+- [x] Preview without a database, setup page, automatic migrations on deploy
 
 ## Before launch
 

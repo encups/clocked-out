@@ -14,10 +14,15 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 4,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: external ?? `http://localhost:${port}`, trace: "retain-on-failure" },
-  webServer: external ? undefined : {
+  webServer: external ? undefined : [{
     command: "node scripts/e2e-server.mjs",
     url: `http://localhost:${port}/sign-in`,
     timeout: 180_000,
     env: { E2E_PORT: String(port) },
-  },
+  }, {
+    // The same build with no settings at all, as on a brand-new Vercel project.
+    command: `node node_modules/next/dist/bin/next start -p ${port + 100}`,
+    url: `http://localhost:${port + 100}/setup`,
+    env: { VERCEL: "1", APP_MODE: "", DATABASE_URL: "", POSTGRES_URL: "", NEXT_PUBLIC_SUPABASE_URL: "", SUPABASE_URL: "" },
+  }],
 });

@@ -6,6 +6,7 @@ import { isLocal } from "../env";
 import { AppError } from "../errors";
 import { ensureProfile, type Profile } from "../domain/profiles";
 import { db } from "../db";
+import { online } from "../health";
 import { localAuth } from "./local";
 import { supabaseAuth } from "./supabase";
 import type { AuthProvider } from "./types";
@@ -17,6 +18,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 
 /** The signed-in employee, or null. Memoised per request. */
 export const getProfile = cache(async (): Promise<Profile | null> => {
+  if (!(await online())) return null;
   const user = await auth().currentUser();
   return user ? ensureProfile(await db(), user) : null;
 });

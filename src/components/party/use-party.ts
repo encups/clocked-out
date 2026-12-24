@@ -32,7 +32,7 @@ export function useParty(code: string) {
 
   useEffect(() => {
     let stopped = false, timer: ReturnType<typeof setTimeout>, unsubscribe = () => {};
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
     const live = !!url && !!key;
     const loop = async () => { await refresh(); if (!stopped) timer = setTimeout(loop, live ? 3500 : 1300); };
     const now = () => { if (!document.hidden && !stopped) { clearTimeout(timer); void loop(); } };

@@ -24,5 +24,5 @@ export function jsonRoute<P = Record<string, never>>(fn: (body: unknown, params:
 export function errorResponse(e: unknown) {
   if (e instanceof AppError) return NextResponse.json({ error: e.code, message: e.message }, { status: e.status });
   console.error(e);
-  return NextResponse.json({ error: "internal", message: "Something broke. Facilities has been told." }, { status: 500 });
+  return NextResponse.json({ error: "internal", message: "Something broke. Try again in a minute." }, { status: 500 });
 }

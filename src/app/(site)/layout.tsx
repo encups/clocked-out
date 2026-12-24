@@ -5,9 +5,10 @@ import { Icon } from "@/components/ui/icons";
 import { getProfile } from "@/server/auth";
 import { db, one } from "@/server/db";
 import { isLocal } from "@/server/env";
+import { online } from "@/server/health";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const profile = await getProfile();
+  const [profile, open] = [await getProfile(), await online()];
   const unread = profile
     ? (await one<{ n: number }>(await db(), "select count(*) as n from public.memos where profile_id = $1 and read_at is null", [profile.id]))!.n
     : 0;
@@ -33,7 +34,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
                   {unread > 0 && <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-red px-1 font-cond text-sm font-bold leading-none text-ink">{Math.min(unread, 99)}</span>}
                 </Link>
               </>
-            ) : (
+            ) : !open ? <Link href="/setup" className="grid h-11 place-items-center px-2 font-cond text-lg font-bold hover:text-yellow">Preview</Link> : (
               <>
                 <Link href="/store" className="grid size-11 place-items-center hover:text-yellow" aria-label="Company Store"><Icon name="store" /></Link>
                 <Link href="/sign-in" className="grid h-11 place-items-center px-2 font-cond text-lg font-bold hover:text-yellow">Sign in</Link>
@@ -43,6 +44,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           </div>
         </div>
       </header>
+      {!open && (
+        <p className="border-b-2 border-ink bg-sheet px-4 py-1.5 text-center text-base">
+          Preview: practice games only for now. <Link href="/setup" className="link">Details</Link>
+        </p>
+      )}
       {isLocal() && (
         <p className="border-b-2 border-ink bg-blue px-4 py-1 text-center font-cond text-sm font-semibold text-white" data-testid="local-banner">
           Local development mode. Data is stored on this computer only.

@@ -1,6 +1,6 @@
 import "server-only";
 import Stripe from "stripe";
-import { requireEnv } from "./env";
+import { requireEnv, siteUrl } from "./env";
 import { billingMode } from "./domain/entitlements";
 
 /** Null unless billing is configured and allowed. Live keys need explicit opt-in. */
@@ -11,7 +11,7 @@ export function stripe(): Stripe | null {
 export const billingOpen = () => !!stripe() && !!process.env.STRIPE_PRICE_ID && !!process.env.STRIPE_WEBHOOK_SECRET;
 
 export async function checkoutUrl(profile: { id: string }, email: string, customerId: string | null): Promise<string> {
-  const site = requireEnv("NEXT_PUBLIC_SITE_URL");
+  const site = siteUrl();
   const session = await stripe()!.checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: requireEnv("STRIPE_PRICE_ID"), quantity: 1 }],

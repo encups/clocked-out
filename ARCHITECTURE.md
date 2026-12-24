@@ -19,7 +19,11 @@ browser ── pages, server actions, /api ──> src/server/domain ──> SQL
 
 `APP_MODE` picks the pair. Local uses PGlite and a password table; live uses `pg` and Supabase
 Auth. Both run the same SQL. Local is assumed only by `next dev` without a `DATABASE_URL`, and
-is refused on Vercel.
+is ignored on Vercel.
+
+A live deployment without settings runs in preview. `proxy.ts` sends everything that needs data
+to `/setup`, `health.ts` decides whether the database works, and the front page, arcade and
+practice never depend on it. Keep it that way: they are what a visitor sees first.
 
 ## Ranked attempts
 

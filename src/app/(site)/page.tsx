@@ -7,18 +7,18 @@ import { Countdown } from "@/components/ui/countdown";
 import { gameById } from "@/games/registry";
 import { nextResetMs } from "@/lib/dates";
 import { SAMPLE_CARDS } from "@/lib/samples";
-import { todaysChallenge } from "@/server/today";
+import { todaysGame } from "@/server/today";
 
 const WEEK = [["Mon", 84, 1], ["Tue", 61, 1], ["Wed", 0, 0], ["Thu", 92, 1], ["Fri", 77, 1], ["Sat", 48, 0], ["Sun", 88, 1]] as const;
 
 export default async function Landing() {
-  const today = gameById((await todaysChallenge()).game_id)!;
+  const today = gameById(await todaysGame())!;
   return (
     <>
       <section className="border-b-[3px] border-ink bg-yellow">
-        <div className="mx-auto grid max-w-6xl gap-7 px-4 py-7 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-12 md:py-14 lg:px-6">
+        <div className="mx-auto grid max-w-6xl gap-7 px-4 py-7 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-12 md:py-10 lg:px-6">
           <div>
-            <h1><Wordmark stacked className="w-full max-w-[34rem]" accent="#F45050" /></h1>
+            <h1><Wordmark stacked className="w-full max-w-[34rem] md:max-w-[clamp(17rem,50vh,34rem)]" accent="#F45050" /></h1>
             <p className="mt-5 text-xl font-semibold leading-snug md:text-2xl">Terrible for productivity.<br />Great for morale.</p>
             <Link href="/play/daily" className="btn btn-ink mt-6 w-full !min-h-16 !text-3xl md:w-auto md:px-12" style={{ "--key-side": "#8a6d0e" } as React.CSSProperties}>Play now</Link>
             <p className="mt-4 text-base font-medium">Today: {today.name}, {today.durationLabel}. No account needed.</p>
